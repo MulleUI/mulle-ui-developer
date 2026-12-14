@@ -1,0 +1,33 @@
+--nodetype '${MULLE_UI_GAME_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UI_GAME_URL:-https://github.com/MulleUI/MulleUIGame/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UI_GAME_BRANCH}' --tag '${MULLE_UI_GAME_TAG:-latest}' 'MulleUIGame'
+#
+--nodetype '${MULLE_AUDIO_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_AUDIO_URL:-https://github.com/MulleUI/MulleAudio/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_AUDIO_BRANCH}' --tag '${MULLE_AUDIO_TAG:-latest}' 'MulleAudio'
+#
+--nodetype '${MULLE_UI_APPLICATION_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UI_APPLICATION_URL:-https://github.com/MulleUI/MulleUIApplication/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UI_APPLICATION_BRANCH}' --tag '${MULLE_UI_APPLICATION_TAG:-latest}' 'MulleUIApplication'
+#
+--nodetype '${MULLE_UI_WINDOW_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UI_WINDOW_URL:-https://github.com/MulleUI/MulleUIWindow/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UI_WINDOW_BRANCH}' --tag '${MULLE_UI_WINDOW_TAG:-latest}' 'MulleUIWindow'
+#
+--nodetype '${MULLE_UI_PURE_WINDOW_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UI_PURE_WINDOW_URL:-https://github.com/MulleUI/MulleUIPureWindow/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UI_PURE_WINDOW_BRANCH}' --tag '${MULLE_UI_PURE_WINDOW_TAG:-latest}' 'MulleUIPureWindow'
+#
+--nodetype '${MULLE_UIOS_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UIOS_URL:-https://github.com/MulleUI/MulleUIOS/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UIOS_BRANCH}' --tag '${MULLE_UIOS_TAG:-latest}' 'MulleUIOS'
+#
+--nodetype '${MULLE_GLFW_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_GLFW_URL:-https://github.com/MulleUI/MulleGLFW/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_GLFW_BRANCH}' --tag '${MULLE_GLFW_TAG:-latest}' 'MulleGLFW'
+#
+--nodetype '${MULLE_CG_NANOVG_GL_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_CG_NANOVG_GL_URL:-https://github.com/MulleUI/MulleCGNanovgGL/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_CG_NANOVG_GL_BRANCH}' --tag '${MULLE_CG_NANOVG_GL_TAG:-latest}' 'MulleCGNanovgGL'
+#
+--nodetype '${CGLM_NODETYPE:-tar}' --marks 'no-all-load,no-cmake-loader,no-cmake-searchpath,no-import' --url '${CGLM_URL:-https://github.com/recp/cglm/archive/${MULLE_TAG}.tar.gz}' --branch '${CGLM_BRANCH}' --tag '${CGLM_TAG:-v0.9.7}' 'cglm'
+#
+--nodetype 'file' --marks 'no-all-load,no-build,no-header,no-import,no-link,no-readwrite,no-share' --url 'https://raw.githubusercontent.com/jkuhlmann/cgltf/master/cgltf.h' 'src/game/vendor/cgltf.h'
+#
+--nodetype 'file' --marks 'no-all-load,no-build,no-header,no-import,no-link,no-readwrite,no-share' --url 'https://raw.githubusercontent.com/zserge/jsmn/master/jsmn.h' 'src/game/vendor/jsmn.h'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-import,no-share,no-update,only-framework,only-platform-darwin' 'OpenGL'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update' 'GL'
+#
+--nodetype '${MULLE_OBJC__STARTUP_NODETYPE:-tar}' --marks 'no-cmake-dependency,no-cmake-loader,no-cmake-searchpath,no-dynamic-link,no-header,no-intermediate-link' --url '${MULLE_OBJC__STARTUP_URL:-https://github.com/mulle-objc/MulleObjC-startup/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_OBJC__STARTUP_BRANCH}' --tag '${MULLE_OBJC__STARTUP_TAG:-latest}' 'MulleObjC-startup'
+#
+--nodetype '${MULLE__OBJC__TOOLS_NODETYPE:-tar}' --marks 'no-all-load,no-bequeath,no-cmake-inherit,no-header,no-link,no-singlephase' --url '${MULLE__OBJC__TOOLS_URL:-https://github.com/mulle-objc/mulle-objc-tools/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE__OBJC__TOOLS_BRANCH}' --tag '${MULLE__OBJC__TOOLS_TAG:-latest}' 'mulle-objc-tools'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'asound'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'pulse'

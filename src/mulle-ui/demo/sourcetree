@@ -1,0 +1,7 @@
+--nodetype '${MULLE_UIOS_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UIOS_URL:-https://github.com/MulleUI/MulleUIOS/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UIOS_BRANCH}' --tag '${MULLE_UIOS_TAG:-latest}' 'MulleUIOS'
+#
+--nodetype '${MULLE__OBJC__TOOLS_NODETYPE:-tar}' --marks 'no-all-load,no-bequeath,no-cmake-inherit,no-header,no-link,no-singlephase' --url '${MULLE__OBJC__TOOLS_URL:-https://github.com/mulle-objc/mulle-objc-tools/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE__OBJC__TOOLS_BRANCH}' --tag '${MULLE__OBJC__TOOLS_TAG:-latest}' 'mulle-objc-tools'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'asound'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'pulse'

@@ -1,0 +1,141 @@
+#! /bin/sh
+
+[ "${TRACE}" = 'YES' ] && set -x && : "$0" "$@"
+
+###   ###   ###   ###   ###   ###   ###   ###   ###   ###   ###   ###   ###
+MULLE_BASHFUNCTIONS_LIBEXEC_DIR="`mulle-bashfunctions libexec-dir`" || exit 1
+export MULLE_BASHFUNCTIONS_LIBEXEC_DIR
+. "${MULLE_BASHFUNCTIONS_LIBEXEC_DIR}/mulle-boot.sh" || exit 1
+. "${MULLE_BASHFUNCTIONS_LIBEXEC_DIR}/mulle-bashfunctions.sh" || exit 1
+###   ###   ###   ###   ###   ###   ###   ###   ###   ###   ###   ###   ###
+
+
+run_mulle_sde()
+{
+   log_fluff "####################################"
+   log_fluff mulle-sde ${MULLE_SDE_FLAGS} "$@"
+   log_fluff "####################################"
+
+   exekutor mulle-sde ${MULLE_SDE_FLAGS} "$@"
+}
+
+
+expect_file()
+{
+   log_entry "expect_file" "$@"
+
+   local expected="$1"
+
+   if [ ! -f "${expected}" ]
+   then
+      fail "File \"${expected}\" was expected to exist"
+   fi
+}
+
+
+expect_sourcetree_contains()
+{
+   log_entry "expect_sourcetree_contains" "$@"
+
+   local projectdir="$1"
+   local needle="$2"
+
+   local config
+
+   # check share (installed by extension) and etc (user override) locations
+   config="${projectdir}/.mulle/share/sourcetree/config"
+   if [ ! -f "${config}" ]
+   then
+      config="${projectdir}/.mulle/etc/sourcetree/config"
+   fi
+
+   if [ ! -f "${config}" ]
+   then
+      fail "Sourcetree config was expected to exist in ${projectdir}/.mulle/share/sourcetree/config"
+   fi
+
+   if ! grep -q "${needle}" "${config}"
+   then
+      fail "Sourcetree config does not contain \"${needle}\""
+   fi
+}
+
+
+expect_file_contains()
+{
+   log_entry "expect_file_contains" "$@"
+
+   local filepath="$1"
+   local needle="$2"
+
+   if [ ! -f "${filepath}" ]
+   then
+      fail "File \"${filepath}\" was expected to exist"
+   fi
+
+   if ! grep -q "${needle}" "${filepath}"
+   then
+      fail "File \"${filepath}\" does not contain \"${needle}\""
+   fi
+}
+
+
+main()
+{
+   MULLE_SDE_FLAGS="$@"
+
+   _options_mini_main "$@" && set -x
+
+   local directory
+   local projectdir
+   local projname
+
+   r_make_tmp_directory || exit 1
+   directory="${RVAL}"
+
+   projname="mydemo"
+   r_filepath_concat "${directory}" "${projname}"
+   projectdir="${RVAL}"
+
+   #
+   # Init executable project with mulle-ui/demo-developer
+   #
+   run_mulle_sde init -d "${projectdir}" \
+                      --no-post-init \
+                      -m "mulle-ui/demo-developer" \
+                      executable || fail "mulle-sde init failed"
+
+   expect_file "${projectdir}/CMakeLists.txt"
+
+   #
+   # demo-demo should provide a draw-callback main.m
+   #
+   expect_file "${projectdir}/src/main.m"
+   expect_file_contains "${projectdir}/src/main.m" "setFrameRateHz"
+
+   #
+   # sourcetree should reference MulleUIOS and MulleObjC-startup
+   #
+   expect_sourcetree_contains "${projectdir}" "MulleUIOS"
+   expect_sourcetree_contains "${projectdir}" "MulleObjC-startup"
+
+   #
+   # turnkey: glfw backend should be pre-selected so craft works without
+   # manual "mulle-sde config switch glfw"
+   #
+   expect_file_contains "${projectdir}/.mulle/share/env/environment-extension.sh" \
+                        "MULLE_SOURCETREE_CONFIG_NAME_MULLE_UIOS"
+
+   log_verbose "----- #1 PASSED: demo-developer init -----"
+
+   log_info "----- ALL PASSED -----"
+}
+
+
+init()
+{
+   MULLE_SDE_EXTENSION_PATH="${PWD}/../../src:${MULLE_SDE_EXTENSION_PATH}"
+}
+
+init "$@"
+main "$@"

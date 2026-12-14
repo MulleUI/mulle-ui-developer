@@ -1,0 +1,9 @@
+--nodetype '${MULLE_UI_GAME_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UI_GAME_URL:-https://github.com/MulleUI/MulleUIGame/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UI_GAME_BRANCH}' --tag '${MULLE_UI_GAME_TAG:-latest}' 'MulleUIGame'
+#
+--nodetype '${MULLE_AUDIO_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_AUDIO_URL:-https://github.com/MulleUI/MulleAudio/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_AUDIO_BRANCH}' --tag '${MULLE_AUDIO_TAG:-latest}' 'MulleAudio'
+#
+--nodetype '${MULLE__OBJC__TOOLS_NODETYPE:-tar}' --marks 'no-all-load,no-bequeath,no-cmake-inherit,no-header,no-link,no-singlephase' --url '${MULLE__OBJC__TOOLS_URL:-https://github.com/mulle-objc/mulle-objc-tools/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE__OBJC__TOOLS_BRANCH}' --tag '${MULLE__OBJC__TOOLS_TAG:-latest}' 'mulle-objc-tools'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'asound'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'pulse'

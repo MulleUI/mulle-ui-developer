@@ -1,0 +1,19 @@
+# always runtime before buildtool to pick up language
+mulle-ui/3d-game;runtime
+mulle-foundation/objc-cmake;buildtool
+
+#
+# Not using the "inherit" file here, but specify
+# the dependencies like this, so we "clobber" what we
+# inherit as demofiles without overwriting existing
+# user files.
+#
+# Because of the quirky way mulle-sde does this, the
+# order is reversed.
+#
+mulle-sde/c-demo;extra
+mulle-c/c-demo;extra
+mulle-objc/objc-demo;extra
+mulle-foundation/objc-demo;extra
+mulle-ui/executable-demo;extra
+mulle-ui/3d-game-demo;extra

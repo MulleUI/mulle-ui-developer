@@ -1,0 +1,13 @@
+--nodetype '${MULLE_FOUNDATION_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_FOUNDATION_URL:-https://github.com/MulleFoundation/MulleFoundation/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_FOUNDATION_BRANCH}' --tag '${MULLE_FOUNDATION_TAG:-latest}' 'MulleFoundation'
+#
+--nodetype '${MULLE_UIOS_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UIOS_URL:-https://github.com/MulleUI/MulleUIOS/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UIOS_BRANCH}' --tag '${MULLE_UIOS_TAG:-latest}' 'MulleUIOS'
+#
+--nodetype '${MULLE_AUDIO_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_AUDIO_URL:-https://github.com/MulleUI/MulleAudio/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_AUDIO_BRANCH}' --tag '${MULLE_AUDIO_TAG:-latest}' 'MulleAudio'
+#
+--nodetype '${MULLE_IMAGE_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_IMAGE_URL:-https://github.com/MulleUI/MulleImage/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_IMAGE_BRANCH}' --tag '${MULLE_IMAGE_TAG:-latest}' 'MulleImage'
+#
+--nodetype '${MULLE_FOUNDATION__STARTUP_NODETYPE:-tar}' --marks 'no-cmake-dependency,no-cmake-loader,no-cmake-searchpath,no-dynamic-link,no-header,no-intermediate-link' --url '${MULLE_FOUNDATION__STARTUP_URL:-https://github.com/MulleFoundation/MulleFoundation-startup/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_FOUNDATION__STARTUP_BRANCH}' --tag '${MULLE_FOUNDATION__STARTUP_TAG:-latest}' 'MulleFoundation-startup'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'asound'
+#
+--nodetype 'none' --marks 'no-build,no-cmake-inherit,no-delete,no-dependency,no-fs,no-header,no-import,no-share,no-update,only-platform-linux' 'pulse'

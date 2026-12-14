@@ -1,0 +1,3 @@
+--nodetype '${MULLE_UI_APP_NODETYPE:-tar}' --marks 'no-singlephase' --url '${MULLE_UI_APP_URL:-https://github.com/MulleUI/MulleUIApp/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_UI_APP_BRANCH}' --tag '${MULLE_UI_APP_TAG:-latest}' 'MulleUIApp'
+#
+--nodetype '${MULLE_FOUNDATION__STARTUP_NODETYPE:-tar}' --marks 'no-cmake-dependency,no-cmake-loader,no-cmake-searchpath,no-dynamic-link,no-header,no-intermediate-link' --url '${MULLE_FOUNDATION__STARTUP_URL:-https://github.com/MulleFoundation/MulleFoundation-startup/archive/${MULLE_TAG}.tar.gz}' --branch '${MULLE_FOUNDATION__STARTUP_BRANCH}' --tag '${MULLE_FOUNDATION__STARTUP_TAG:-latest}' 'MulleFoundation-startup'
